@@ -1,0 +1,426 @@
+/* Near-future theme layer for every page.
+   Loaded after style.css / pages.css. Flips the paper palette to night-forest
+   and adds HUD details (mono labels, bracket corners, light grids). */
+:root {
+  color-scheme: dark;
+  --night: #08120c;
+  --night-2: #0c1a12;
+  --night-3: #11241a;
+  --paper: var(--night);
+  --paper-2: var(--night-2);
+  --forest: #f1ede0; /* was heading ink on paper; now light ink on night */
+  --ink: #dbe4d6;
+  --ink-muted: #93a490;
+  --gold-ink: #d9b45a;
+  --leaf-deep: #a7d48c;
+  --rule: rgba(167, 212, 140, 0.16);
+  --rule-strong: rgba(167, 212, 140, 0.45);
+  --hud: rgba(167, 212, 140, 0.8);
+  --hud-dim: rgba(167, 212, 140, 0.28);
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+body {
+  background: var(--night);
+  color: var(--ink);
+}
+
+/* Faint blueprint grid behind every content section */
+.section,
+.page-hero {
+  position: relative;
+  isolation: isolate;
+}
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(167, 212, 140, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 212, 140, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(120% 80% at 50% 0%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(
+    120% 80% at 50% 0%,
+    #000 30%,
+    transparent 85%
+  );
+}
+.section.tint {
+  background: linear-gradient(180deg, var(--night-2), var(--night));
+}
+.dark,
+.section.dark {
+  background: radial-gradient(90% 70% at 85% 0%, #163222 0%, #060d09 70%);
+}
+
+/* Things that used --forest as a background */
+.skip {
+  background: var(--gold);
+  color: var(--night);
+}
+.contact-band {
+  background: #060d09;
+  border-top: 1px solid var(--hud-dim);
+}
+.site-footer {
+  background: #040906;
+  border-top: 1px solid var(--rule);
+}
+
+/* Strong rules → glowing HUD lines */
+.stats,
+.deflist,
+.domains,
+.timeline,
+.philo,
+.history,
+.teasers {
+  border-top-color: var(--rule-strong) !important;
+}
+
+/* Hard-coded dark greys from the paper theme */
+.domains p,
+.values p {
+  color: var(--ink-muted);
+}
+
+/* ---------- Header ---------- */
+.site-header.is-solid,
+body:not(.has-hero) .site-header {
+  background: rgba(8, 18, 12, 0.72);
+  box-shadow: 0 1px 0 var(--hud-dim);
+}
+.gnav a,
+.gnav a small {
+  color: var(--ink);
+}
+.gnav a small {
+  color: var(--ink-muted);
+}
+.gnav .nav-cta {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.gnav .nav-cta:hover {
+  background: rgba(217, 180, 90, 0.12);
+}
+.menu-btn {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .gnav {
+    background: rgba(8, 18, 12, 0.96);
+    border-top-color: var(--hud-dim);
+  }
+  .gnav li a,
+  .has-hero .site-header:not(.is-solid) .gnav a {
+    color: var(--ink);
+  }
+}
+
+/* ---------- HUD typography ---------- */
+.eyebrow {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  color: var(--hud);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(217, 180, 90, 0.7);
+  flex: none;
+}
+.eyebrow::after {
+  border-top-color: var(--hud-dim);
+  opacity: 1;
+}
+.display {
+  color: #f3efe2;
+}
+.lead em {
+  color: var(--leaf);
+}
+.stats b {
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(217, 180, 90, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+.stats span,
+.deflist dt,
+.crumbs,
+.note,
+.site-footer .copy {
+  font-family: var(--f-mono);
+  letter-spacing: 0.08em;
+}
+.deflist dt {
+  font-size: 0.76rem;
+  color: var(--hud);
+  text-transform: uppercase;
+}
+.domains .no,
+.timeline b,
+.history b {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  color: var(--gold);
+}
+.domains .no {
+  font-size: 1.3rem;
+}
+.domains h3 small,
+.name-pair b small,
+.philo .k small,
+.values b {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+}
+.domains h3 small,
+.values b {
+  color: var(--hud);
+}
+.name-pair b small,
+.philo .k small {
+  color: var(--gold);
+}
+.tri {
+  color: var(--leaf);
+}
+.tags li {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  color: var(--hud);
+  border-color: var(--hud-dim);
+  background: rgba(167, 212, 140, 0.05);
+}
+
+/* Rows light up on hover */
+.domains li,
+.deflist div,
+.timeline li,
+.history li {
+  transition:
+    background var(--duration-normal),
+    box-shadow var(--duration-normal);
+}
+.domains li:hover,
+.deflist div:hover,
+.timeline li:hover,
+.history li:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(167, 212, 140, 0.07),
+    transparent 75%
+  );
+  box-shadow: inset 2px 0 0 var(--gold);
+}
+.domains li.flag {
+  background: linear-gradient(90deg, rgba(217, 180, 90, 0.1), transparent 70%);
+}
+
+/* ---------- Buttons ---------- */
+.more {
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  border-bottom-color: var(--hud-dim);
+}
+.more:hover {
+  color: var(--gold);
+}
+
+/* ---------- Bracket corners on framed media ---------- */
+.portrait,
+.stage-photo,
+.facility-grid figure,
+.teaser-body .shot {
+  --corner: 16px;
+  position: relative;
+}
+.portrait::before,
+.stage-photo::before,
+.facility-grid figure::before,
+.teaser-body .shot::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) top left / var(--corner) 2px,
+    linear-gradient(var(--gold), var(--gold)) top left / 2px var(--corner),
+    linear-gradient(var(--gold), var(--gold)) top right / var(--corner) 2px,
+    linear-gradient(var(--gold), var(--gold)) top right / 2px var(--corner),
+    linear-gradient(var(--gold), var(--gold)) bottom left / var(--corner) 2px,
+    linear-gradient(var(--gold), var(--gold)) bottom left / 2px var(--corner),
+    linear-gradient(var(--gold), var(--gold)) bottom right / var(--corner) 2px,
+    linear-gradient(var(--gold), var(--gold)) bottom right / 2px var(--corner);
+  background-repeat: no-repeat;
+}
+.facility-grid figure {
+  overflow: visible;
+}
+.facility-grid figure img,
+.portrait img,
+.stage-photo img {
+  filter: saturate(0.85) contrast(1.04);
+}
+.portrait figcaption,
+.stage-photo figcaption,
+.facility-grid figcaption {
+  font-family: var(--f-mono);
+}
+.pull {
+  border-left-color: var(--gold);
+  color: #f3efe2;
+}
+.sign strong {
+  color: #f3efe2;
+}
+
+/* ---------- Page hero (sub pages) with live grid ---------- */
+.page-hero {
+  overflow: hidden;
+  border-bottom: 1px solid var(--hud-dim);
+  background: radial-gradient(90% 120% at 80% 0%, #163222 0%, #08120c 65%);
+}
+.page-hero .fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.page-hero .jp {
+  color: var(--ink);
+}
+.page-hero .hero-line {
+  display: block;
+}
+.page-hero .display .glyph,
+.hero-future .glyph {
+  color: var(--leaf);
+  opacity: 0.8;
+}
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hud-dim);
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.page-meta b {
+  color: var(--gold);
+  font-weight: 400;
+  margin-right: 0.5rem;
+}
+.page-meta a {
+  text-decoration: none;
+}
+.page-meta a:hover {
+  color: var(--gold);
+}
+
+/* ---------- Contact band ---------- */
+.contact-links a {
+  font-family: var(--f-mono);
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+}
+
+/* ---------- Privacy page body ---------- */
+.policy {
+  max-width: 46rem;
+}
+.policy > p {
+  color: var(--ink);
+}
+.policy h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 3rem 0 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.1rem;
+  color: #f3efe2;
+}
+.policy h2 span {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+.policy ul {
+  margin-top: 0.8rem;
+  padding-left: 1.2rem;
+  color: var(--ink);
+}
+.policy li + li {
+  margin-top: 0.3rem;
+}
+.policy .deflist {
+  margin-top: 1rem;
+}
+.policy .enacted {
+  margin-top: 3rem;
+  text-align: right;
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 600px) {
+  .page-meta {
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .domains li,
+  .deflist div,
+  .timeline li,
+  .history li {
+    transition: none;
+  }
+}
+
+.teaser-body .shot {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .sign strong {
+    display: block;
+    margin: 0.4rem 0 0;
+    white-space: nowrap;
+  }
+}
+
+/* .portrait is sticky on desktop (pages.css). The rule above made it
+   position:relative, which kept its sticky `top` offset as a shift and made
+   the photo overlap the text below. Restore sticky; on narrow screens use
+   relative with no offset (the corner brackets need a positioned parent). */
+.portrait {
+  position: sticky;
+}
+@media (max-width: 900px) {
+  .portrait {
+    position: relative;
+    top: auto;
+  }
+}
