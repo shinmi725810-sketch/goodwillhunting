@@ -229,7 +229,7 @@
 }
 .facility-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border-top: 1px solid rgba(217, 180, 90, 0.45);
   align-content: start;
   padding-top: 1.4rem;
@@ -517,7 +517,7 @@
     font-size: 1.5rem;
   }
   .facility-list {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
   .facility-list b {
     font-size: 1.4rem;
